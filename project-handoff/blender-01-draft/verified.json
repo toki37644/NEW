@@ -1,0 +1,80 @@
+{
+  "wide": {
+    "Tree": {
+      "uv_from_top_left": [
+        0.5812,
+        0.4188
+      ],
+      "first_hit": "Tree.Tier.003"
+    },
+    "Gifts": {
+      "uv_from_top_left": [
+        0.6171,
+        0.9108
+      ],
+      "first_hit": "Gift.Band.001"
+    },
+    "Desk": {
+      "uv_from_top_left": [
+        0.3405,
+        0.5997
+      ],
+      "first_hit": "Letter.Placeholder"
+    },
+    "CRT": {
+      "uv_from_top_left": [
+        0.8311,
+        0.5625
+      ],
+      "first_hit": "CRT.Screen"
+    },
+    "Turntable": {
+      "uv_from_top_left": [
+        0.7069,
+        0.6573
+      ],
+      "first_hit": "Record.Disc"
+    }
+  },
+  "phone": {
+    "Tree": {
+      "uv_from_top_left": [
+        0.5085,
+        0.4572
+      ],
+      "first_hit": "Tree.Tier.003"
+    },
+    "Gifts": {
+      "uv_from_top_left": [
+        0.5674,
+        0.7051
+      ],
+      "first_hit": "Gift.Band.001"
+    },
+    "Desk": {
+      "uv_from_top_left": [
+        0.1167,
+        0.551
+      ],
+      "first_hit": "Letter.Placeholder"
+    },
+    "CRT": {
+      "uv_from_top_left": [
+        0.8971,
+        0.5281
+      ],
+      "first_hit": "CRT.Screen"
+    },
+    "Turntable": {
+      "uv_from_top_left": [
+        0.7071,
+        0.5763
+      ],
+      "first_hit": "Record.Disc"
+    }
+  },
+  "meshCount": 84,
+  "cameraCount": 8,
+  "glbBytes": 180392,
+  "punctualLights": 3
+}

@@ -1,0 +1,15 @@
+test_credentials_are_digests_and_invalid_media_rolls_back (test_access.AccessTests.test_credentials_are_digests_and_invalid_media_rolls_back) ... ok
+test_disconnect_before_send_and_lost_ack (test_access.AccessTests.test_disconnect_before_send_and_lost_ack) ... ok
+test_gift_retry_two_processes (test_access.AccessTests.test_gift_retry_two_processes) ... ok
+test_guessed_room_and_anonymous (test_access.AccessTests.test_guessed_room_and_anonymous) ... ok
+test_media_metadata_and_bytes_require_owner_selection (test_access.AccessTests.test_media_metadata_and_bytes_require_owner_selection) ... ok
+test_private_gifts_and_key_conflicts (test_access.AccessTests.test_private_gifts_and_key_conflicts) ... ok
+test_refresh_and_full_service_restart (test_access.AccessTests.test_refresh_and_full_service_restart) ... ok
+test_revocation_used_and_unused_invites (test_access.AccessTests.test_revocation_used_and_unused_invites) ... ok
+test_role_matrix (test_access.AccessTests.test_role_matrix) ... ok
+test_room_scoping_for_selected_objects (test_access.AccessTests.test_room_scoping_for_selected_objects) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.617s
+
+OK

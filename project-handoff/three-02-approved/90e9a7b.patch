@@ -1,0 +1,152 @@
+From 90e9a7b66f550358bfbce87a0f5ea05d08e4989d Mon Sep 17 00:00:00 2001
+From: Codex <codex@localhost>
+Date: Tue, 8 Dec 2026 17:52:50 +0000
+Subject: [PATCH] Reset and resample the exterior frame before accepting replay
+ strokes
+
+---
+ dist/frost/frost.css   |  3 +++
+ dist/frost/frost.js    |  9 ++++++---
+ dist/scene.js          | 25 ++++++++++++++++++++++---
+ tests/frost-timing.cjs | 11 ++++++++---
+ 4 files changed, 39 insertions(+), 9 deletions(-)
+
+diff --git a/dist/frost/frost.css b/dist/frost/frost.css
+index 2499e66..4858fbd 100644
+--- a/dist/frost/frost.css
++++ b/dist/frost/frost.css
+@@ -28,3 +28,6 @@ body.inside #room{transform:none;filter:none}
+ .refract{background:linear-gradient(145deg,#acc8db35,#b7cad82b 48%,#a2b5c830);backdrop-filter:blur(18px) saturate(.93);-webkit-backdrop-filter:blur(18px) saturate(.93)}
+ .has-backdrop #ice{opacity:1}
+ .has-backdrop .refract{display:none}
++
++body.outside:not(.inside) #room{transition:none}
++.glazing::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(32% - 1px),#312722 32%,transparent calc(32% + 2px)),linear-gradient(0deg,transparent calc(67% - 1px),#312722 67%,transparent calc(67% + 2px))}
+diff --git a/dist/frost/frost.js b/dist/frost/frost.js
+index 4a47bb1..17f2e86 100644
+--- a/dist/frost/frost.js
++++ b/dist/frost/frost.js
+@@ -102,7 +102,8 @@
+  function reset(){
+   clearEntryTimer();down=null;prev=null;shot.hidden=false;room.inert=true;again.hidden=true;inside=false;runningTransition=false;
+   document.body.classList.remove('inside');shot.classList.remove('entering');enterBtn.disabled=false;
+-  m.clearRect(0,0,MW,MH);m.fillStyle='#fff';m.fillRect(0,0,MW,MH);render();enterBtn.focus({preventScroll:true});
++  hasSoft=false;glass.classList.remove('has-backdrop');
++  m.clearRect(0,0,MW,MH);m.fillStyle='#fff';m.fillRect(0,0,MW,MH);render();window.dispatchEvent(new Event('frostreset'));enterBtn.focus({preventScroll:true});
+  }
+  function wipe(e){
+   if(down!==e.pointerId||inside||runningTransition)return;
+@@ -111,7 +112,7 @@
+   prev=p;if(!pending)pending=requestAnimationFrame(render);
+  }
+  glass.addEventListener('pointerdown',e=>{
+-  if(!e.isPrimary||e.button!==0||inside||runningTransition||down!==null)return;
++  if(!hasSoft||!e.isPrimary||e.button!==0||inside||runningTransition||down!==null)return;
+   clearEntryTimer();
+   down=e.pointerId;prev=coord(e);glass.setPointerCapture(e.pointerId);wipe(e);
+  });
+@@ -126,7 +127,9 @@
+  }
+  glass.addEventListener('pointercancel',cancelGesture);
+  glass.addEventListener('lostpointercapture',cancelGesture);
+- window.addEventListener('blur',()=>{down=null;prev=null;clearEntryTimer();});
++ function abandon(){down=null;prev=null;clearEntryTimer();}
++ window.addEventListener('blur',abandon);window.addEventListener('pagehide',abandon);
++ document.addEventListener('visibilitychange',()=>{if(document.hidden)abandon();});
+  enterBtn.addEventListener('click',enter);again.addEventListener('click',reset);
+  art();m.fillStyle='#fff';m.fillRect(0,0,MW,MH);render();
+ })();
+diff --git a/dist/scene.js b/dist/scene.js
+index c4f7063..68ee06d 100644
+--- a/dist/scene.js
++++ b/dist/scene.js
+@@ -191,6 +191,14 @@ const plans=[
+ ];
+ const haloTex=patterned(96,96,(g,w,h)=>{const q=g.createRadialGradient(w/2,h/2,1,w/2,h/2,w/2);q.addColorStop(0,'rgba(255,223,147,.86)');q.addColorStop(.105,'rgba(255,200,100,.48)');q.addColorStop(.25,'rgba(250,181,71,.16)');q.addColorStop(1,'rgba(249,139,33,0)');g.fillStyle=q;g.fillRect(0,0,w,h);});
+ function halo(g,size,opacity){const c=new T.Sprite(new T.SpriteMaterial({map:haloTex,transparent:true,depthWrite:false,opacity,blending:T.AdditiveBlending,toneMapped:false}));c.scale.set(size,size,1);g.add(c);return c;}
++// Temporary crown marker on the frost route, separate from the playable ornament.
++if(document.body.classList.contains('outside')){
++ const crown=new T.Group();tree.add(crown);
++ crown.position.set(0,4.88,.12);crown.scale.setScalar(1.35);
++ buildStar(crown);
++ crown.children[0].material=new T.MeshBasicMaterial({color:'#ffcc78',toneMapped:false});
++ halo(crown,1.35,.95);
++}
+ const guide=halo(scene,.60,.34);guide.position.copy(plans[0][2]).add(V(0,.075,.09));
+ const ornamentLight=new T.PointLight('#ffc984',4.2,2.8,2);ornamentLight.position.set(.11,.91,2.15);scene.add(ornamentLight);
+ plans.forEach(([name,make,base,dest,tilt,roll],i)=>{
+@@ -241,6 +249,10 @@ function fit(){
+  delete document.documentElement.dataset.rendered;
+ }
+ addEventListener('resize',fit);fit();
++window.addEventListener('frostreset',()=>{
++ pan=0;pointer=null;
++ delete document.documentElement.dataset.rendered;
++});
+ function cast(e){
+  const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);
+ }
+@@ -272,17 +284,24 @@ function pointerEnd(e,cancelled){
+ }
+ canvas.addEventListener('pointerup',e=>pointerEnd(e,false));canvas.addEventListener('pointercancel',e=>pointerEnd(e,true));
+ function tick(ms){
+- if(document.body.classList.contains('outside')&&!document.body.classList.contains('inside')&&document.documentElement.dataset.rendered)return;
++ const atWindow=document.body.classList.contains('outside')&&!document.body.classList.contains('inside');
++ if(atWindow&&document.documentElement.dataset.rendered)return;
+  if(ms-lastTime<(pointer||ornaments.some(o=>o.anim)?28:51))return;
+  globalT=ms;const dt=Math.min(.07,(ms-lastTime)/1e3||.016);lastTime=ms;
+  const relax=1-Math.pow(.003,dt);
+  const pos=camBase.clone();pos.x+=pan;pos.z-=Math.abs(pan)*.15;
+- camera.position.lerp(pos,motion.matches?1:relax);
++ if(atWindow){
++  // Placeholder exterior anchor along the room camera's viewing axis.
++  pos.sub(look).multiplyScalar(1.10).add(look);
++  camera.position.copy(pos);
++ }else camera.position.lerp(pos,motion.matches?1:relax);
++ const zoom=atWindow?1.18:mix(camera.zoom,1,motion.matches?1:relax);
++ if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix();}
+  if(camera.position.length()<3)camera.position.copy(pos);
+  camera.lookAt(look);
+  const litCount=ornaments.filter(x=>x.on).length;
+  guide.material.opacity=ornaments[0].on?0:(motion.matches?.25:.19+.14*Math.pow(.5+.5*Math.sin(ms*.00245),3));
+- treeFill.intensity=mix(treeFill.intensity,litCount*1.4,relax);
++ treeFill.intensity=atWindow?3.2:mix(treeFill.intensity,litCount*1.4,relax);
+  for(const [i,o] of ornaments.entries()){
+   if(o.anim){const t=Math.min(1,(ms-o.anim.at)/o.anim.duration),s=t*t*(3-2*t);o.g.position.copy(o.anim.start).lerp(o.anim.end,s);if(!motion.matches&&o.on)o.g.position.z+=Math.sin(Math.PI*t)*.45;if(t>=1)o.anim=null;}
+   const targetX=o.on?(motion.matches?0:Math.sin(ms*.0015+i)*.021):o.tilt;
+diff --git a/tests/frost-timing.cjs b/tests/frost-timing.cjs
+index 8ccf9dd..d31e667 100644
+--- a/tests/frost-timing.cjs
++++ b/tests/frost-timing.cjs
+@@ -10,13 +10,16 @@ function harness(reduced=false){
+   createRadialGradient:gradient
+  },{get:(x,k)=>x[k]??(()=>{})});
+  const canvas=()=>({getContext:()=>c,toDataURL:()=>'data:image/png;base64,'});
+- const nodes={glass,windowShot:shot,room,again,enter,ice:canvas()};
++ body.classList.add('outside');
++ let resets=0;window.dispatchEvent=e=>{if(e.type==='frostreset')resets++};
++ const nodes={scene:elm(),glass,windowShot:shot,room,again,enter,ice:canvas()};
+  vm.runInNewContext(readFileSync(root,'utf8'),{
+-  document:{body,getElementById:k=>nodes[k],createElement:canvas},
++  Event,document:{addEventListener(){},body,getElementById:k=>nodes[k],createElement:canvas},
+   window,matchMedia:()=>({matches:reduced}),requestAnimationFrame:()=>1,
+   setTimeout:(f,d)=>{tasks.set(++id,{f,t:now+d});return id},clearTimeout:i=>tasks.delete(i)
+  });
+- return {setCoverage:v=>coverage=v,entering:()=>body.flags.has('inside'),
++ const sample=()=>window.events.treeframe();sample();
++ return {sample,resets:()=>resets,setCoverage:v=>coverage=v,entering:()=>body.flags.has('inside'),
+   send:(s,x=200)=>glass.events[s]({pointerId:1,button:0,isPrimary:true,clientX:x,clientY:330}),
+   skip:()=>enter.events.click(), reset:()=>again.events.click(), blur:()=>window.events.blur(),
+   wait:ms=>{const end=now+ms;while(true){const task=[...tasks].filter(([,q])=>q.t<=end).sort((a,b)=>a[1].t-b[1].t)[0];if(!task)break;now=task[1].t;tasks.delete(task[0]);task[1].f()}now=end}
+@@ -30,6 +33,8 @@ h.send('pointerdown',45);h.wait(1500);assert.equal(h.entering(),false,'re-touch
+ h.send('pointerup',70);h.send('lostpointercapture');h.wait(749);assert.equal(h.entering(),false);
+ h.wait(1);assert.equal(h.entering(),true);
+ h.wait(1400);h.reset();assert.equal(h.entering(),false);
++assert.equal(h.resets(),1);h.send('pointerdown');h.send('pointerup');h.wait(1000);assert.equal(h.entering(),false,'replay must await fresh frame');
++h.sample();h.send('pointerdown');h.send('pointerup');h.wait(749);assert.equal(h.entering(),false);h.wait(1);assert.equal(h.entering(),true);
+ h=harness();h.setCoverage(.12);h.send('pointerdown');h.send('pointerup');h.wait(3000);assert.equal(h.entering(),false);
+ h.setCoverage(.9);h.send('pointerdown');h.send('pointercancel');h.wait(3000);assert.equal(h.entering(),false);
+ h.send('pointerdown');h.send('pointerup');h.blur();h.wait(3000);assert.equal(h.entering(),false);
+-- 
+2.56.1
+
