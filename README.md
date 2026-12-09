@@ -6,13 +6,7 @@
 - `/frost/`：从窗外擦开霜面；擦开足够面积后，先松手并停 750 毫秒，镜头才进入房间。继续擦会重新等待。
 - `tests/frost-timing.cjs`：擦拭期间不进屋、松手延时、再次擦拭、手势取消与跳过入口的回归测试。
 
-## 本地预览
 
-```sh
-python -m http.server 8000 --directory dist
-```
-
-浏览器访问 http://localhost:8000/ 或 http://localhost:8000/frost/。需要支持 WebGL 2 的浏览器。不要双击 HTML 用 file:// 打开。
 
 ## 运行测试
 
