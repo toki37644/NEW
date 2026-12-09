@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>窗里的圣诞树</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./scene.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}
+  </script>
+</head>
+<body>
+  <main id="room" aria-label="圣诞房间" tabindex="-1" inert>
+    <div id="view"></div>
+    <nav id="keyboard-views" aria-label="用键盘查看房间物件"></nav>
+    <button id="overview" type="button" hidden>返回全景</button>
+  </main>
+  <section id="windowShot" aria-label="窗外" hidden>
+    <div id="glass" aria-label="结霜的玻璃，按住拖动可以擦开">
+      <div class="refract" aria-hidden="true"></div>
+      <canvas id="ice" aria-hidden="true"></canvas>
+    </div>
+    <button id="enter" class="keyboard" type="button">进入房间</button>
+  </section>
+  <button id="again" type="button" hidden>回到窗外</button>
+  <p id="status" role="status">正在加载房间…</p>
+  <p id="announcement" class="sr-only" aria-live="polite"></p>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

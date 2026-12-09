@@ -1,0 +1,488 @@
+{
+  "units": "metres",
+  "conversion": "(x,y,z) Blender -> (x,z,-y) Three",
+  "anchorsAndCameras": {
+    "Anchor.ExteriorOpening": {
+      "blenderXYZ_m": [
+        0.925,
+        3.62,
+        1.5
+      ],
+      "threeXYZ_m": [
+        0.925,
+        1.5,
+        -3.62
+      ],
+      "forwardThree": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Anchor.WindowPlane": {
+      "blenderXYZ_m": [
+        -0.73,
+        2.48,
+        1.47
+      ],
+      "threeXYZ_m": [
+        -0.73,
+        1.47,
+        -2.48
+      ],
+      "forwardThree": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Anchor.InteriorWide": {
+      "blenderXYZ_m": [
+        0.05000000074505806,
+        -3.5,
+        1.409999966621399
+      ],
+      "threeXYZ_m": [
+        0.05,
+        1.41,
+        3.5
+      ],
+      "forwardThree": [
+        0.006163,
+        -0.057517,
+        -0.998325
+      ]
+    },
+    "Anchor.Tree": {
+      "blenderXYZ_m": [
+        0.59,
+        1.12,
+        1.41
+      ],
+      "threeXYZ_m": [
+        0.59,
+        1.41,
+        -1.12
+      ]
+    },
+    "Anchor.Gifts": {
+      "blenderXYZ_m": [
+        0.69,
+        0.474,
+        0.11
+      ],
+      "threeXYZ_m": [
+        0.69,
+        0.11,
+        -0.474
+      ]
+    },
+    "Anchor.Desk": {
+      "blenderXYZ_m": [
+        -0.83,
+        1.9,
+        0.772
+      ],
+      "threeXYZ_m": [
+        -0.83,
+        0.772,
+        -1.9
+      ]
+    },
+    "Anchor.CRT": {
+      "blenderXYZ_m": [
+        1.912000060081482,
+        0.7900002598762512,
+        0.9399999976158142
+      ],
+      "threeXYZ_m": [
+        1.912,
+        0.94,
+        -0.79
+      ]
+    },
+    "Anchor.Turntable": {
+      "blenderXYZ_m": [
+        1.959999918937683,
+        1.6200000047683716,
+        0.6159999966621399
+      ],
+      "threeXYZ_m": [
+        1.96,
+        0.616,
+        -1.62
+      ]
+    },
+    "Path.00": {
+      "blenderXYZ_m": [
+        0.925,
+        3.62,
+        1.5
+      ],
+      "threeXYZ_m": [
+        0.925,
+        1.5,
+        -3.62
+      ],
+      "forwardThree": [
+        0.62477,
+        -0.15313,
+        0.76565
+      ]
+    },
+    "Path.01": {
+      "blenderXYZ_m": [
+        -0.7300000190734863,
+        2.950000047683716,
+        1.5800000429153442
+      ],
+      "threeXYZ_m": [
+        -0.73,
+        1.58,
+        -2.95
+      ],
+      "forwardThree": [
+        0.55365,
+        -0.16074,
+        0.81709
+      ]
+    },
+    "Path.02": {
+      "blenderXYZ_m": [
+        -0.73,
+        2.48,
+        1.47
+      ],
+      "threeXYZ_m": [
+        -0.73,
+        1.47,
+        -2.48
+      ],
+      "forwardThree": [
+        0.69049,
+        -0.13078,
+        0.71142
+      ]
+    },
+    "Path.03": {
+      "blenderXYZ_m": [
+        -0.73,
+        2.36,
+        1.47
+      ],
+      "threeXYZ_m": [
+        -0.73,
+        1.47,
+        -2.36
+      ],
+      "forwardThree": [
+        0.722,
+        -0.13674,
+        0.67824
+      ]
+    },
+    "Path.04": {
+      "blenderXYZ_m": [
+        -0.71,
+        1.9,
+        1.47
+      ],
+      "threeXYZ_m": [
+        -0.71,
+        1.47,
+        -1.9
+      ],
+      "forwardThree": [
+        0.84607,
+        -0.16271,
+        0.50764
+      ]
+    },
+    "Path.05": {
+      "blenderXYZ_m": [
+        -0.52,
+        0.6,
+        1.45
+      ],
+      "threeXYZ_m": [
+        -0.52,
+        1.45,
+        -0.6
+      ],
+      "forwardThree": [
+        0.89002,
+        -0.18442,
+        -0.41695
+      ]
+    },
+    "Path.06": {
+      "blenderXYZ_m": [
+        -0.22,
+        -1.4,
+        1.43
+      ],
+      "threeXYZ_m": [
+        -0.22,
+        1.43,
+        1.4
+      ],
+      "forwardThree": [
+        0.30505,
+        -0.07909,
+        -0.94905
+      ]
+    },
+    "Path.07": {
+      "blenderXYZ_m": [
+        0.05,
+        -3.5,
+        1.41
+      ],
+      "threeXYZ_m": [
+        0.05,
+        1.41,
+        3.5
+      ],
+      "forwardThree": [
+        0.116,
+        -0.04081,
+        -0.99241
+      ]
+    },
+    "Camera.exterior-wide": {
+      "threeXYZ_m": [
+        0.925,
+        1.5,
+        -3.62
+      ],
+      "forwardThree": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lens_mm": 14.6,
+      "filmShiftX": 0.052,
+      "threeFullWidthShiftFraction": 0.052,
+      "aspect": "wide"
+    },
+    "Camera.exterior-phone": {
+      "threeXYZ_m": [
+        0.925,
+        1.5,
+        -3.62
+      ],
+      "forwardThree": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lens_mm": 26,
+      "filmShiftX": 0.097,
+      "threeFullWidthShiftFraction": 0.17244444444444443,
+      "aspect": "phone"
+    },
+    "Camera.interior-wide": {
+      "threeXYZ_m": [
+        0.05,
+        1.41,
+        3.5
+      ],
+      "forwardThree": [
+        0.006163,
+        -0.057517,
+        -0.998325
+      ],
+      "lens_mm": 24.0,
+      "filmShiftX": 0.0,
+      "threeFullWidthShiftFraction": 0.0,
+      "aspect": "wide"
+    },
+    "Camera.interior-phone": {
+      "threeXYZ_m": [
+        0.05,
+        1.41,
+        3.5
+      ],
+      "forwardThree": [
+        0.146711,
+        -0.053725,
+        -0.987719
+      ],
+      "lens_mm": 23.0,
+      "filmShiftX": 0.0,
+      "threeFullWidthShiftFraction": 0.0,
+      "aspect": "phone"
+    },
+    "Camera.desk-wide": {
+      "threeXYZ_m": [
+        -0.3,
+        1.38,
+        0.1
+      ],
+      "forwardThree": [
+        -0.28662,
+        -0.29103,
+        -0.91277
+      ],
+      "lens_mm": 40,
+      "filmShiftX": 0.0,
+      "threeFullWidthShiftFraction": 0.0,
+      "aspect": "wide"
+    },
+    "Camera.desk-phone": {
+      "threeXYZ_m": [
+        -0.3,
+        1.38,
+        0.1
+      ],
+      "forwardThree": [
+        -0.28662,
+        -0.29103,
+        -0.91277
+      ],
+      "lens_mm": 32,
+      "filmShiftX": 0.0,
+      "threeFullWidthShiftFraction": 0.0,
+      "aspect": "phone"
+    },
+    "Camera.gifts-wide": {
+      "threeXYZ_m": [
+        0.16,
+        0.65,
+        1.13
+      ],
+      "forwardThree": [
+        0.19174,
+        -0.18694,
+        -0.96348
+      ],
+      "lens_mm": 40,
+      "filmShiftX": 0.0,
+      "threeFullWidthShiftFraction": 0.0,
+      "aspect": "wide"
+    },
+    "Camera.gifts-phone": {
+      "threeXYZ_m": [
+        0.16,
+        0.65,
+        1.13
+      ],
+      "forwardThree": [
+        0.19174,
+        -0.18694,
+        -0.96348
+      ],
+      "lens_mm": 31,
+      "filmShiftX": 0.0,
+      "threeFullWidthShiftFraction": 0.0,
+      "aspect": "phone"
+    }
+  },
+  "routeThreePolyline": [
+    [
+      0.925,
+      1.5,
+      -3.62
+    ],
+    [
+      -0.73,
+      1.58,
+      -2.95
+    ],
+    [
+      -0.73,
+      1.47,
+      -2.48
+    ],
+    [
+      -0.73,
+      1.47,
+      -2.36
+    ],
+    [
+      -0.71,
+      1.47,
+      -1.9
+    ],
+    [
+      -0.52,
+      1.45,
+      -0.6
+    ],
+    [
+      -0.22,
+      1.43,
+      1.4
+    ],
+    [
+      0.05,
+      1.41,
+      3.5
+    ]
+  ],
+  "clearanceSamples": 189,
+  "probeHalfWidth_m": 0.1,
+  "layerRay": [
+    "Window.OuterGlass",
+    "Window.Mullion.001"
+  ],
+  "phase": "03B tall tree and enlarged window",
+  "threeWalls": {
+    "windowY_m": 2.4,
+    "deskTopZ_m": 0.76,
+    "avDirectionBlender": [
+      -1,
+      0,
+      0
+    ],
+    "fireplaceDirectionBlender": [
+      1,
+      0,
+      0
+    ],
+    "fireboxDepth_m": 0.32
+  },
+  "stageBGroups": [
+    "room-shell.glb",
+    "window.glb",
+    "study.glb",
+    "tree.glb",
+    "gifts.glb",
+    "media.glb",
+    "hearth.glb",
+    "exterior.glb",
+    "contract.glb"
+  ],
+  "windowApertureBlender": {
+    "x": [
+      -2.25,
+      1.77
+    ],
+    "z": [
+      0.5,
+      2.9
+    ],
+    "gridY": 2.3,
+    "glassY": 2.48,
+    "columns": 6,
+    "rows": 4,
+    "mullionOffsets_m": [
+      0,
+      0,
+      0,
+      -0.085,
+      0.049
+    ],
+    "transomOffsets_m": [
+      0.06,
+      0,
+      0
+    ]
+  },
+  "layerRayThreeOrigin": [
+    -0.9100000000000001,
+    1.49,
+    -3.62
+  ],
+  "releasePauseMs": 750
+}
