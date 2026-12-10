@@ -1,0 +1,38 @@
+#tree-content{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.tree-item,.gift-item{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);padding:0;min-height:0;width:30px;height:30px;touch-action:none;border:1px solid #f5dc9b;box-shadow:0 2px 7px #0008}
+.tree-item.ornament{border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffcfb0,#ac2725 48%,#52171b)}
+.tree-item.gold{background:radial-gradient(circle at 30% 25%,#fff2b8,#c18e38 48%,#6a441b)}
+.tree-item.snow{background:#f2eadf;color:#69543c;font-size:25px}
+.tree-item.card{background:#f1dfb7;color:#684726;border-radius:2px;width:35px;height:26px;font-size:22px}
+.tree-item.photo{background:#f8e9cb;padding:3px;width:38px;height:44px;border-radius:2px}
+.tree-item img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tree-item.draft{outline:2px dashed white;outline-offset:4px}
+.gift-item{width:38px;height:38px;font-size:26px;background:#8b3430}.gift-item.gold{background:#ae843b}.gift-item.snow{background:#ddd1bc}
+#feature-panel{position:fixed;z-index:4;top:16px;left:16px;width:310px;max-height:calc(100dvh - 100px);overflow:auto;background:#211d19f5;border:1px solid #c8ac7d70;border-radius:12px;padding:18px;box-shadow:0 12px 40px #0005}
+#feature-panel h2{font-size:20px;margin:12px 0}#feature-panel p{font-size:13px;line-height:1.6;color:#d5c7b3}
+#feature-panel label{display:block;font-size:13px;margin:12px 0}
+#feature-panel input,#feature-panel textarea,#feature-panel select{display:block;width:100%;margin-top:6px;font:inherit;padding:9px;color:#f7eddc;background:#393129;border:1px solid #84745e;border-radius:5px}
+#feature-panel textarea{min-height:88px;resize:vertical}#feature-panel button{margin:4px 3px 4px 0}#feature-panel input[type=file]{font-size:12px}
+.actions{display:flex;flex-wrap:wrap}.sharing{border-top:1px solid #78644a;margin-top:12px;padding-top:12px}
+#feature-notice{position:fixed;z-index:10;bottom:68px;left:50%;transform:translateX(-50%);max-width:min(92vw,520px);padding:12px 18px;background:#211d19f5;border:1px solid #bba17b;border-radius:8px;font-size:14px}
+#content-dialog{background:#292119;color:#f9eedc;border:1px solid #c9af80;border-radius:12px;max-width:min(90vw,520px);max-height:85dvh;overflow:auto;padding:24px}
+#content-dialog::backdrop{background:#0009}#content-dialog img{display:block;max-width:100%;max-height:60dvh;object-fit:contain}#content-dialog p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}button:disabled{opacity:.55;cursor:default}
+@media(max-width:650px){#feature-panel{top:auto;bottom:70px;left:10px;width:calc(100% - 20px);max-height:32dvh;padding:12px 16px}#feature-panel h2{font-size:18px}.tree-item{width:32px;height:32px}}
+#feature-panel video{display:block;width:100%;max-height:38vh;border-radius:8px}
+.placement-preview{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);font:700 23px serif;color:#fff3b5;text-shadow:0 0 12px #eeb344}
+@media(max-width:650px){
+  #feature-panel{bottom:calc(68px + env(safe-area-inset-bottom));padding:13px 16px;max-height:39dvh;overscroll-behavior:contain}
+  #feature-panel>button:first-child{position:absolute;right:14px;top:8px;padding:6px 13px;margin:0;min-height:38px}
+  #feature-panel h2:first-of-type{margin:8px 73px 8px 0}
+  #feature-panel label{margin:8px 0}
+  #feature-panel textarea{min-height:68px}
+  #feature-panel input,#feature-panel textarea,#feature-panel select{font-size:16px;padding:7px}
+  #feature-panel input[type=file]{font-size:14px}
+}
+/* Anchor at the pin. Both the ghost and committed card hang down from it. */
+.placement-preview{width:26px;height:29px;background:#f6e2b9dd;border:1px dashed #ffe9ab;border-radius:2px;box-shadow:0 3px 9px #0009;transform:translate(-50%,3px) rotate(-6deg)}
+.placement-preview:before,.tree-item.card.attached:before{position:absolute;content:'';left:50%;top:-6px;transform:translateX(-50%);width:5px;height:5px;border:1px solid #976b2e;border-radius:50%;background:#ffe5a1;box-shadow:0 0 8px #eeb344}
+.tree-item.card.attached{transform:translate(-50%,3px) rotate(-6deg)}
+
+.tree-item.card.world-card{width:36px;height:39px;transform:translate(-50%,0);opacity:0;background:transparent;border-color:transparent;box-shadow:none}
+.tree-item.card.world-card:focus-visible{opacity:1;box-shadow:0 0 0 2px #efc46b}

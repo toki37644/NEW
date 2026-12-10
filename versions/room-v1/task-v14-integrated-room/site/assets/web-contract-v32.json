@@ -1,0 +1,580 @@
+{
+  "source": "Christmas-room-integrated-v3.2-champagne-topper.blend",
+  "stageBGroups": [
+    "room-v32.glb"
+  ],
+  "anchorsAndCameras": {
+    "Anchor.ExteriorOpening": {
+      "threeXYZ_m": [
+        -0.47,
+        2.01,
+        -6.31
+      ],
+      "blenderXYZ_m": [
+        -0.47,
+        6.31,
+        2.01
+      ],
+      "forwardThree": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Anchor.WindowPlane": {
+      "threeXYZ_m": [
+        -0.73,
+        1.47,
+        -2.48
+      ],
+      "blenderXYZ_m": [
+        -0.73,
+        2.48,
+        1.47
+      ],
+      "forwardThree": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Anchor.InteriorWide": {
+      "threeXYZ_m": [
+        -0.58,
+        1.48,
+        1.77
+      ],
+      "blenderXYZ_m": [
+        -0.58,
+        -1.77,
+        1.48
+      ],
+      "forwardThree": [
+        0.167032,
+        -0.016376,
+        -0.985815
+      ]
+    },
+    "Anchor.Tree": {
+      "threeXYZ_m": [
+        -1.18,
+        1.41,
+        -1.18
+      ],
+      "blenderXYZ_m": [
+        -1.18,
+        1.18,
+        1.41
+      ],
+      "forwardThree": [
+        0.0,
+        -1.0,
+        -0.0
+      ]
+    },
+    "Anchor.Gifts": {
+      "threeXYZ_m": [
+        -0.55,
+        0.19,
+        -1.32
+      ],
+      "blenderXYZ_m": [
+        -0.55,
+        1.32,
+        0.19
+      ],
+      "forwardThree": [
+        0.0,
+        -1.0,
+        -0.0
+      ]
+    },
+    "Anchor.Desk": {
+      "threeXYZ_m": [
+        0.44,
+        0.771,
+        -1.883
+      ],
+      "blenderXYZ_m": [
+        0.44,
+        1.883,
+        0.771
+      ],
+      "forwardThree": [
+        0.0,
+        -1.0,
+        -0.0
+      ]
+    },
+    "Anchor.CRT": {
+      "threeXYZ_m": [
+        1.353581,
+        0.971136,
+        -0.698167
+      ],
+      "blenderXYZ_m": [
+        1.353581,
+        0.698167,
+        0.971136
+      ],
+      "forwardThree": [
+        0.0,
+        -1.0,
+        -0.0
+      ]
+    },
+    "Anchor.Turntable": {
+      "threeXYZ_m": [
+        1.36,
+        0.616,
+        -1.485
+      ],
+      "blenderXYZ_m": [
+        1.36,
+        1.485,
+        0.616
+      ],
+      "forwardThree": [
+        0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  },
+  "windowApertureBlender": {
+    "x": [
+      -2.245,
+      1.765
+    ],
+    "z": [
+      0.5,
+      2.9
+    ],
+    "glassY": 2.48
+  },
+  "routeThreePolyline": [
+    [
+      -0.47,
+      2.01,
+      -6.31
+    ],
+    [
+      0.26,
+      1.73,
+      -3.38
+    ],
+    [
+      0.38,
+      1.65,
+      -2.54
+    ],
+    [
+      0.4,
+      1.54,
+      -2.05
+    ],
+    [
+      0.48,
+      1.52,
+      -0.35
+    ],
+    [
+      -0.58,
+      1.48,
+      1.77
+    ]
+  ],
+  "stations": [
+    {
+      "id": "room",
+      "threeYUpMeters": {
+        "position": [
+          -0.58,
+          1.48,
+          1.77
+        ],
+        "lookAtUnitDistance": [
+          -0.412968,
+          1.463624,
+          0.784185
+        ],
+        "up": [
+          0.002736,
+          0.999866,
+          -0.016146
+        ]
+      },
+      "lensMm": 16.200002670288086,
+      "horizontalFovDeg": 96.0256,
+      "verticalSensorFovDeg": 73.0577,
+      "dragMaximumDegrees": {
+        "yaw": 9,
+        "pitch": 6
+      }
+    },
+    {
+      "id": "write",
+      "threeYUpMeters": {
+        "position": [
+          0.44,
+          1.24,
+          -1.15
+        ],
+        "lookAtUnitDistance": [
+          0.47764,
+          0.705056,
+          -1.994048
+        ],
+        "up": [
+          0.023832,
+          0.844887,
+          -0.534413
+        ]
+      },
+      "lensMm": 46.0,
+      "horizontalFovDeg": 42.7412,
+      "verticalSensorFovDeg": 29.2417,
+      "dragMaximumDegrees": {
+        "yaw": 5,
+        "pitch": 3
+      }
+    },
+    {
+      "id": "hang",
+      "threeYUpMeters": {
+        "position": [
+          -0.987815,
+          1.47,
+          0.43
+        ],
+        "lookAtUnitDistance": [
+          -0.987815,
+          1.451485,
+          -0.569829
+        ],
+        "up": [
+          0.0,
+          0.999829,
+          -0.018515
+        ]
+      },
+      "lensMm": 57.0,
+      "horizontalFovDeg": 35.0511,
+      "verticalSensorFovDeg": 23.7773,
+      "dragMaximumDegrees": {
+        "yaw": 5,
+        "pitch": 3
+      }
+    },
+    {
+      "id": "share-read",
+      "threeYUpMeters": {
+        "position": [
+          -1.24,
+          1.52,
+          1.62
+        ],
+        "lookAtUnitDistance": [
+          -1.211131,
+          1.516392,
+          0.620423
+        ],
+        "up": [
+          0.000104,
+          0.999994,
+          -0.003607
+        ]
+      },
+      "lensMm": 17.400001525878906,
+      "horizontalFovDeg": 91.942,
+      "verticalSensorFovDeg": 69.1846,
+      "dragMaximumDegrees": {
+        "yaw": 5,
+        "pitch": 3
+      }
+    },
+    {
+      "id": "music",
+      "threeYUpMeters": {
+        "position": [
+          0.07,
+          1.0,
+          -1.455
+        ],
+        "lookAtUnitDistance": [
+          0.995977,
+          0.622486,
+          -1.462123
+        ],
+        "up": [
+          0.377503,
+          0.926004,
+          -0.002904
+        ]
+      },
+      "lensMm": 39.0,
+      "horizontalFovDeg": 49.5503,
+      "verticalSensorFovDeg": 34.2055,
+      "dragMaximumDegrees": {
+        "yaw": 5,
+        "pitch": 3
+      }
+    },
+    {
+      "id": "tv",
+      "threeYUpMeters": {
+        "position": [
+          0.0,
+          0.95,
+          -0.615
+        ],
+        "lookAtUnitDistance": [
+          1.0,
+          0.95,
+          -0.615
+        ],
+        "up": [
+          0.0,
+          1.0,
+          -0.0
+        ]
+      },
+      "lensMm": 43.0,
+      "horizontalFovDeg": 45.4288,
+      "verticalSensorFovDeg": 31.1856,
+      "dragMaximumDegrees": {
+        "yaw": 5,
+        "pitch": 3
+      }
+    }
+  ],
+  "treeCenterThree": [
+    -1.18,
+    0,
+    -1.18
+  ],
+  "lights": [
+    {
+      "name": "Tree | ribbon and rug bounce",
+      "type": "point",
+      "position": [
+        -0.81,
+        0.73,
+        -1.24
+      ],
+      "color": [
+        1.0,
+        0.5799999833106995,
+        0.2800000011920929
+      ],
+      "energy": 9.0,
+      "range": 2.4,
+      "shadowSoftness": 0.0
+    },
+    {
+      "name": "Decor V1 | restrained candle bounce 0",
+      "type": "point",
+      "position": [
+        -2.194,
+        1.208,
+        -0.55
+      ],
+      "color": [
+        1.0,
+        0.5699999928474426,
+        0.2199999988079071
+      ],
+      "energy": 2.4000000953674316,
+      "range": 2.4,
+      "shadowSoftness": 0.05700000002980232
+    },
+    {
+      "name": "Next | record narrow soft",
+      "type": "point",
+      "position": [
+        1.37,
+        1.22,
+        -1.495
+      ],
+      "color": [
+        1.0,
+        0.6899999976158142,
+        0.4300000071525574
+      ],
+      "energy": 22.5,
+      "range": 2.4,
+      "shadowSoftness": 0.03500000014901161
+    },
+    {
+      "name": "Sill | soft pool 3",
+      "type": "point",
+      "position": [
+        0.8,
+        0.405,
+        -2.18
+      ],
+      "color": [
+        0.5299999713897705,
+        0.800000011920929,
+        0.5699999928474426
+      ],
+      "energy": 0.47600001096725464,
+      "range": 2.4,
+      "shadowSoftness": 0.05999999865889549
+    },
+    {
+      "name": "Paper star warm pool | MX | ten point folded champagne topper",
+      "type": "point",
+      "position": [
+        -1.18,
+        2.8295,
+        -1.037
+      ],
+      "color": [
+        1.0,
+        0.6600000262260437,
+        0.25999999046325684
+      ],
+      "energy": 2.5,
+      "range": 2.4,
+      "shadowSoftness": 0.15000000596046448
+    },
+    {
+      "name": "Live hearth | moving reflected warmth",
+      "type": "point",
+      "position": [
+        -2.22,
+        0.27,
+        -0.866
+      ],
+      "color": [
+        1.0,
+        0.3199999928474426,
+        0.0820000022649765
+      ],
+      "energy": 6.357736587524414,
+      "range": 2.4,
+      "shadowSoftness": 0.14000000059604645
+    },
+    {
+      "name": "Warm branch light pool 0",
+      "type": "point",
+      "position": [
+        -1.26386,
+        2.319942,
+        -0.935583
+      ],
+      "color": [
+        1.0,
+        0.7300000190734863,
+        0.4000000059604645
+      ],
+      "energy": 1.7400000095367432,
+      "range": 2.4,
+      "shadowSoftness": 0.09200000017881393
+    },
+    {
+      "name": "Warm branch light pool 1",
+      "type": "point",
+      "position": [
+        -1.00229,
+        1.94447,
+        -0.888971
+      ],
+      "color": [
+        1.0,
+        0.7300000190734863,
+        0.4000000059604645
+      ],
+      "energy": 1.7400000095367432,
+      "range": 2.4,
+      "shadowSoftness": 0.09200000017881393
+    },
+    {
+      "name": "Warm branch light pool 2",
+      "type": "point",
+      "position": [
+        -1.314813,
+        1.474958,
+        -0.740925
+      ],
+      "color": [
+        1.0,
+        0.7300000190734863,
+        0.4000000059604645
+      ],
+      "energy": 1.7400000095367432,
+      "range": 2.4,
+      "shadowSoftness": 0.09200000017881393
+    },
+    {
+      "name": "Warm branch light pool 3",
+      "type": "point",
+      "position": [
+        -0.789496,
+        1.144963,
+        -0.859113
+      ],
+      "color": [
+        1.0,
+        0.7300000190734863,
+        0.4000000059604645
+      ],
+      "energy": 1.7400000095367432,
+      "range": 2.4,
+      "shadowSoftness": 0.09200000017881393
+    },
+    {
+      "name": "Warm branch light pool 4",
+      "type": "point",
+      "position": [
+        -1.498448,
+        0.812733,
+        -0.670605
+      ],
+      "color": [
+        1.0,
+        0.7300000190734863,
+        0.4000000059604645
+      ],
+      "energy": 1.7400000095367432,
+      "range": 2.4,
+      "shadowSoftness": 0.09200000017881393
+    },
+    {
+      "name": "Warm branch light pool 5",
+      "type": "point",
+      "position": [
+        -0.881458,
+        1.663237,
+        -1.462822
+      ],
+      "color": [
+        1.0,
+        0.7300000190734863,
+        0.4000000059604645
+      ],
+      "energy": 1.7400000095367432,
+      "range": 2.4,
+      "shadowSoftness": 0.09200000017881393
+    }
+  ],
+  "pickRoleCounts": {
+    "desk": 23,
+    "tree": 994,
+    "record": 13,
+    "gifts": 17,
+    "tv": 1
+  },
+  "exteriorEye": [
+    -0.47,
+    2.01,
+    -6.31
+  ],
+  "overviewEye": [
+    -0.58,
+    1.48,
+    1.77
+  ],
+  "notes": "Export-only lighting remap and selected simplified shaders; no real-photo private backdrop or saved guest data. Animated snow and star/fire behavior should be recreated in browser, not baked animation. Mobile unverified."
+}

@@ -1,0 +1,6 @@
+#feature-panel.physical-record .record-instruction{margin:6px 0 4px}
+#feature-panel.physical-record .record-actions{align-items:center;gap:5px}
+#feature-panel.physical-record .record-alt-keys{flex-basis:100%;font-size:12px;color:#d5c7b3}
+#feature-panel.physical-record .record-alt-keys summary{cursor:pointer;min-height:28px;display:list-item;padding:5px 0}
+#feature-panel.physical-record .record-alt-keys[open]{padding-bottom:3px}
+@media(max-width:650px){#feature-panel.physical-record{max-height:30dvh;padding-top:10px;padding-bottom:7px}#feature-panel.physical-record button{min-height:38px}}

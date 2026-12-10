@@ -1,0 +1,11 @@
+**/__pycache__/
+**/*.sqlite*
+**/.env*
+**/private/
+**/night-exterior-local-only.glb
+**/night-exterior-private.jpg
+**/*-outside.png
+**/*-overview.png
+**/mobile-*.png
+**/desktop-*.png
+**/mobile-camera-sheet.jpg
